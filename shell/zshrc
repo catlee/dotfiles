@@ -8,9 +8,7 @@ case ":$PATH:" in
     *":$PNPM_HOME:"*) ;;
     *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
-if [ -d $HOME/.local/share/omarchy/bin ]; then
-    export PATH=$HOME/.local/share/omarchy/bin:$PATH
-fi
+export PATH="$OMARCHY_PATH/bin:$PATH"
 
 # oh-my-zsh
 ZSH=$HOME/.oh-my-zsh
@@ -173,7 +171,7 @@ export FZF_DEFAULT_COMMAND="fd --type f"
 [[ "$TERM" == "screen" && -n "$TMUX" ]] && export TERM=screen-256color
 
 # Auto-attach to zellij for interactive SSH logins on moltbot.
-if [[ -o interactive ]] && [[ -n "$SSH_CONNECTION" ]] && [[ -z "$ZELLIJ" ]] && [[ -z "$NO_ZELLIJ" ]]; then
+if [[ -o interactive ]] && [[ -n "$SSH_CONNECTION" ]] && [[ -z "$ZELLIJ" ]] && [[ -z "$NO_ZELLIJ" ]] && [[ "$HERDR_ENV" != 1 ]]; then
     case "${HOST%%.*}" in
         moltbot)
             if command -v zellij >/dev/null 2>&1; then
@@ -219,3 +217,4 @@ export KUBECONFIG=${KUBECONFIG:+$KUBECONFIG:}/Users/chrisatlee/.kube/config:/Use
 
 # Added by tec agent
 [[ -x /Users/chrisatlee/.local/state/tec/profiles/base/current/global/init ]] && eval "$(/Users/chrisatlee/.local/state/tec/profiles/base/current/global/init zsh)"
+eval "$(mise activate zsh)"

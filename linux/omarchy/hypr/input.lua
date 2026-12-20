@@ -4,11 +4,11 @@
 -- Keyboard layout and options.
 -- See https://wiki.hypr.land/Configuring/Basics/Variables/#input
 hl.config({
-  input = {
-    kb_options = "caps:swapescape",
-    repeat_delay = 600,
-    repeat_rate = 25,
-  },
+	input = {
+		kb_options = "caps:swapescape,compose:ralt",
+		repeat_delay = 600,
+		repeat_rate = 25,
+	},
 })
 
 -- hl.config({

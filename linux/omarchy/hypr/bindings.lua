@@ -35,11 +35,6 @@ hl.unbind("SUPER + SHIFT + RETURN") -- previously: Browser
 hl.unbind("F9")
 o.bind("XF86Tools", "Toggle dictation", "voxtype record toggle")
 
--- Tap Print for a screenshot; hold it for 250 ms to dictate.
-hl.unbind("PRINT")
-o.bind("PRINT", "Screenshot or start dictation", "/home/chris/.local/bin/omarchy-print-dictate press")
-o.bind("PRINT", "Finish dictation", "/home/chris/.local/bin/omarchy-print-dictate release", { release = true })
-
 hl.unbind("SUPER + SHIFT + N")
 o.bind("SUPER + SHIFT + N", "Notes", "obsidian")
 
@@ -117,3 +112,12 @@ o.bind("SUPER + ALT + RIGHT", "Increase window gaps", "omarchy-adjust-window gap
 o.bind("SUPER + ALT + LEFT", "Decrease window gaps", "omarchy-adjust-window gaps down")
 o.bind("SUPER + SHIFT + ALT + RIGHT", "Increase active window opacity", "omarchy-adjust-window opacity up")
 o.bind("SUPER + SHIFT + ALT + LEFT", "Decrease active window opacity", "omarchy-adjust-window opacity down")
+
+-- Dictation keys from before Alt + Space and Right Alt became the defaults.
+-- Remove these lines to give the keys back to applications.
+if o.dictation_installed and o.dictation_installed() then
+  o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+end
+
+o.rebind("SUPER + SHIFT + A", "ChatGPT", { webapp = "https://chatgpt.com/" })
+o.rebind("CTRL + SHIFT + A", "ChatGPT", { webapp = "https://chatgpt.com/" })
